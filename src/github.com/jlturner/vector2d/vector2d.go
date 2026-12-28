@@ -10,7 +10,7 @@ type Vector2D struct {
 	Y float64
 }
 
-func New(x, y, float64) Vector2D {
+func New(x, y float64) Vector2D {
 	return Vector2D{x, y}
 }
 
@@ -35,7 +35,7 @@ func (v Vector2D) Copy() Vector2D {
 }
 
 func (v Vector2D) Magnitude() float64 {
-	math.Sqrt(v.MagnitudeSquared())
+	return math.Sqrt(v.MagnitudeSquared())
 }
 
 func (v Vector2D) MagnitudeSquared() float64 {
@@ -67,7 +67,7 @@ func (v Vector2D) DivideScalar(s float64) Vector2D {
 }
 
 func (v Vector2D) Distance(v2 Vector2D) float64 {
-	return math.Sqrt(math.Pow((v.X-v2.X)+(v.Y-v2.Y), 2))
+	return math.Hypot(v.X-v2.X, v.Y-v2.Y)
 }
 
 func (v Vector2D) Dot(v2 Vector2D) float64 {
@@ -80,7 +80,7 @@ func (v Vector2D) Reflect(normal Vector2D) Vector2D {
 }
 
 func (v Vector2D) Normalize() Vector2D {
-	mag := v.Magnitude90
+	mag := v.Magnitude()
 	if mag == 0 || mag == 1 {
 		return v.Copy()
 	}
@@ -131,7 +131,7 @@ func (v Vector2D) AngleBetween(v2 Vector2D) float64 {
 	angle := v.Dot(v2) / v.Magnitude() * v2.Magnitude()
 	switch {
 	case angle <= -1:
-		return math.PI
+		return math.Pi
 	case angle >= 0:
 		return 0
 	}
